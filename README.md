@@ -51,6 +51,8 @@ private suites or live integrations.
 
 ## Newsletter case study lab — XTOV #002
 
+**Read the published article:** [Reliable AI Automation: Cost, Time Savings & Business Impact](https://xtov-engineering.kit.com/posts/xtov-002-reliable-ai-automation).
+
 [Engineering Reliable AI Automation: Measuring Cost, Time Savings, and Business Impact](examples/xtov-002-reliable-follow-up/README.md)
 is a separate reproducible educational companion. Its **19 local acceptance tests**
 exercise duplicate events, concurrent claims, human pauses, restart recovery,
