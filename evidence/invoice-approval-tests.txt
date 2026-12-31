@@ -1,0 +1,41 @@
+test_ambiguous_supplier (test_reference.Acceptance.test_ambiguous_supplier) ... ok
+test_approval_cannot_switch_actor (test_reference.Acceptance.test_approval_cannot_switch_actor) ... ok
+test_approval_digest_mismatch (test_reference.Acceptance.test_approval_digest_mismatch) ... ok
+test_approval_expiry (test_reference.Acceptance.test_approval_expiry) ... ok
+test_approval_id_immutable (test_reference.Acceptance.test_approval_id_immutable) ... ok
+test_approval_is_target_bound (test_reference.Acceptance.test_approval_is_target_bound) ... ok
+test_changed_amount_requires_reapproval (test_reference.Acceptance.test_changed_amount_requires_reapproval) ... ok
+test_closed_source_cannot_reopen (test_reference.Acceptance.test_closed_source_cannot_reopen) ... ok
+test_concurrent_distinct_events (test_reference.Acceptance.test_concurrent_distinct_events) ... ok
+test_confirmed_outcome_cannot_regress (test_reference.Acceptance.test_confirmed_outcome_cannot_regress) ... ok
+test_cross_tenant_worker (test_reference.Acceptance.test_cross_tenant_worker) ... ok
+test_denial (test_reference.Acceptance.test_denial) ... ok
+test_destination_change_unverified (test_reference.Acceptance.test_destination_change_unverified) ... ok
+test_different_supplier_same_number (test_reference.Acceptance.test_different_supplier_same_number) ... ok
+test_disputed_hold (test_reference.Acceptance.test_disputed_hold) ... ok
+test_distinct_denial_vetoes_prior_approval (test_reference.Acceptance.test_distinct_denial_vetoes_prior_approval) ... ok
+test_distinct_events_duplicate_invoice (test_reference.Acceptance.test_distinct_events_duplicate_invoice) ... ok
+test_distinct_tenant_same_number (test_reference.Acceptance.test_distinct_tenant_same_number) ... ok
+test_event_id_conflict (test_reference.Acceptance.test_event_id_conflict) ... ok
+test_exact_event_replayed (test_reference.Acceptance.test_exact_event_replayed) ... ok
+test_invalid_amount (test_reference.Acceptance.test_invalid_amount) ... ok
+test_invalid_trusted_source_blocks_same_tick_release (test_reference.Acceptance.test_invalid_trusted_source_blocks_same_tick_release) ... ok
+test_malformed_event (test_reference.Acceptance.test_malformed_event) ... ok
+test_normal_reservation (test_reference.Acceptance.test_normal_reservation) ... ok
+test_older_source_ignored (test_reference.Acceptance.test_older_source_ignored) ... ok
+test_paid_before_release (test_reference.Acceptance.test_paid_before_release) ... ok
+test_partial_payment_hold (test_reference.Acceptance.test_partial_payment_hold) ... ok
+test_persistent_restart (test_reference.Acceptance.test_persistent_restart) ... ok
+test_rollback_atomic_event_and_reservation (test_reference.Acceptance.test_rollback_atomic_event_and_reservation) ... ok
+test_same_revision_conflict_latches (test_reference.Acceptance.test_same_revision_conflict_latches) ... ok
+test_same_revision_refresh (test_reference.Acceptance.test_same_revision_refresh) ... ok
+test_self_approval_denied (test_reference.Acceptance.test_self_approval_denied) ... ok
+test_stale_final_snapshot (test_reference.Acceptance.test_stale_final_snapshot) ... ok
+test_unauthorized_reconciliation (test_reference.Acceptance.test_unauthorized_reconciliation) ... ok
+test_uncertain_payment_no_new_reservation (test_reference.Acceptance.test_uncertain_payment_no_new_reservation) ... ok
+test_wrong_tenant_source (test_reference.Acceptance.test_wrong_tenant_source) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.124s
+
+OK

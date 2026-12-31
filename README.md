@@ -1,85 +1,81 @@
-# XTOV: payment-aware overdue invoice reminders
+# XTOV Engineering — Technical Showcase
 
-**Technical review brief | v0.2.0-dev.2 (public brief; private prototype)**
+**Build Better AI Systems.**
 
-**Xto Vadking • XTOV Engineering**
+Practical AI and automation engineering, grounded in explicit requirements,
+failure-aware design, and reproducible acceptance evidence. This public
+portfolio documents how workflows behave when events repeat, approvals
+change, human operators intervene, or external state becomes uncertain.
 
-## The problem
+[XTOV Automation Workflow Architect](https://www.agensi.io/skills/xtov-automation-workflow-architect) ·
+[Free engineering newsletter](https://xtov-engineering.kit.com) ·
+[GitHub profile](https://github.com/xtovadking)
 
-Inspired by Ryan Allis's freelancer invoice-reminder scenario: an invoice
-is scheduled for follow-up, but the client pays before the reminder is sent.
-A workflow that relies only on its scheduled job or last payment webhook
-may still chase a client who already paid.
+## Technical case studies
 
-The proposed design makes the latest authoritative invoice record a mandatory
-dispatch precondition. No existing approval or queued reminder can override it.
+| Case study | Engineering focus | Internal offline suite |
+|---|---|---:|
+| [01 · Lead intake and company deduplication](case-studies/lead-intake-deduplication.md) | Verified entity identity, event replay, atomic uniqueness | 21/21 |
+| [02 · WhatsApp/CRM workflow reliability](case-studies/whatsapp-crm-reliability.md) | Idempotency, human takeover, version-bound approval, uncertain delivery | 17/17 |
+| [03 · Payment-aware overdue invoice reminders](case-studies/overdue-invoice-reminders.md) | Fresh billing state, approval, duplicate reminders, recovery | 33/33 |
+| [04 · Invoice approval and duplicate payment prevention](case-studies/invoice-approval.md) | Supplier invoice identity, exact approval, separation of duties, unique local reservations | 36/36 |
 
-## The blueprint
+**107 internal prototype tests passed** across the four separate suites.
+The WhatsApp/CRM and reminder suites also exercise authored event traces;
+trace counts are not additional independent tests.
 
-1. Obtain an authoritative invoice snapshot: status, outstanding balance,
-   due date, revision and observation time.
-2. Prepare a reminder only for an eligible overdue, unpaid invoice; record the
-   occurrence and bind human approval to the exact message and invoice revision.
-3. Immediately before locally authorizing the send, reconcile a fresh source
-   snapshot. Block paid or void invoices. Hold partial, disputed, unknown,
-   missing, stale or inconsistent status rather than guessing.
-4. Persist the send reservation and idempotency record atomically. Duplicate
-   jobs or concurrent deliveries cannot create a second reservation for an
-   already reserved, uncertain or confirmed reminder occurrence.
-5. Reconcile the outcome. If delivery is uncertain, do not blindly retry.
-   Definitive proof of non-delivery, new approval and a new payment-status
-   check are required before a bounded retry.
+## Run a public acceptance lab
 
-**Core semantic invariant:** a new simulated send reservation is permitted
-only when the current source is authoritatively unpaid and overdue, the
-exact approved message and its invoice revision remain valid, the cadence
-is eligible, and no matching unresolved or successful delivery exists.
+The repository includes a deliberately small, standalone [SQLite guard lab](examples/acceptance_smoke.py)
+with **18 runnable synthetic tests** covering selected patterns from all four
+case studies. It is separate from the complete internal prototype suites and
+does not reproduce the commercial skill or all of its tests.
 
-## Reproducible acceptance evidence
+Use Python 3.10+ with its standard-library SQLite module:
 
-The offline reference validator was executed with Python and SQLite. All
-33 automated tests passed, and all 87 independently authored event decisions
-in 10 synthetic acceptance traces matched expected outcomes. The 33-test
-suite includes trace replay, database persistence and concurrency tests;
-these counts are complementary rather than additive.
+```bash
+python examples/acceptance_smoke.py
+```
 
-| Scenario | Actual validated behavior |
-|---|---|
-| Client pays after reminder is scheduled | New dispatch blocked |
-| Payment is only discovered on the final read | New dispatch blocked |
-| Duplicate scheduler or webhook delivery | No second reservation |
-| Concurrent distinct dispatch jobs | Exactly one local reservation in the test |
-| Missing, stale or conflicting billing state | Block; reconcile and review |
-| Partial payment or dispute | Block automatic reminder |
-| Message differs from approved version | Block |
-| Uncertain delivery outcome | No blind retry |
-| Payment after uncertain delivery | No new send, even after proven non-effect |
-| Proven non-effect while still eligible | Bounded retry only after fresh review |
+No dependency installation, API keys, network connection, CRM, messaging
+system, or financial account is required.
 
-## Boundary and review questions
+See [validation evidence](evidence/README.md) for the latest recorded local
+runs and the distinction between internal evidence and public reproduction.
 
-This is a synthetic, platform-neutral blueprint and executable reference
-validator, not a live invoice integration. The final source snapshot is
-supplied by a fixture; a production implementation must authenticate it and
-address any consistency delay or payment occurring between final verification
-and actual external sending. The tests demonstrate local transactional
-authorization and fail-closed behavior, not an absolute no-post-payment
-delivery guarantee or exactly-once external transport.
+## Engineering principles
 
-I would especially value feedback on two operational decisions:
+- Separate delivery-event identity from business-entity or effect identity.
+- Enforce uniqueness atomically; do not rely on an unguarded lookup-then-write.
+- Scope human authorization to the exact proposed version and target.
+- Verify authoritative state immediately before a local action reservation.
+- Treat ambiguous external outcomes as reconciliation cases, not blind retries.
+- Distinguish tested local behavior from unverified distributed integration.
 
-- Should partial payments trigger a revised-balance reminder after fresh
-  review, or remain on hold by default?
-- Should reminder cadence be based on the invoice due date, the last
-  confirmed delivery, or a combination of both?
+## Scope and product
 
-The current prototype has a conservative partial-payment hold and an
-illustrative due-relative cadence. Both are open to refinement before
-production integration.
+These are synthetic architecture examples **not production integrations**.
+The public lab accepts trusted test fixtures, uses a local SQLite database,
+and never sends messages, modifies a CRM, or initiates payments. Live identity
+verification, external authorization, provider-specific schemas, delivery
+reconciliation and integration acceptance remain separate engineering tasks.
+A unique local reservation does not guarantee exactly-once external execution.
 
-**Review status:** ready for technical feedback; not enrolled in any
-live payment or messaging system and not released as a commercial update.
+The [commercial XTOV Automation Workflow Architect](https://www.agensi.io/skills/xtov-automation-workflow-architect)
+provides a structured workflow-design methodology, reusable blueprint
+contracts, platform mapping guidance, approval and recovery controls, and
+offline structural validation. The full paid package and private prototype
+implementations are not distributed here.
 
----
+## Feedback and updates
 
-**Stay connected:** [Subscribe to the free XTOV Engineering Newsletter](https://xtov-engineering.kit.com/newsletter) for technical case studies, AI automation insights, engineering resources, and product updates.
+Technical review is welcome: particularly identity provenance, authorization
+boundaries, consistency of source data, and ambiguous external outcomes.
+Use [GitHub Issues](https://github.com/xtovadking/xtov-technical-showcase/issues)
+for reproducible feedback without posting private data, credentials, customer
+records, or payment details.
+
+Subscribe to the [XTOV Engineering Newsletter](https://xtov-engineering.kit.com)
+for engineering case studies, practical AI workflows, resources, and product updates.
+
+— **Xto Vadking, XTOV Engineering**

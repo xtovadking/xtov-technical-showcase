@@ -1,0 +1,22 @@
+test_audit_no_message_text_and_rejected_logged (test_validator.Scenarios.test_audit_no_message_text_and_rejected_logged) ... ok
+test_cross_version_duplicate_after_success (test_validator.Scenarios.test_cross_version_duplicate_after_success) ... ok
+test_delayed_resume_cannot_clear_new_takeover (test_validator.Scenarios.test_delayed_resume_cannot_clear_new_takeover) ... ok
+test_denial_and_unauthorized (test_validator.Scenarios.test_denial_and_unauthorized) ... ok
+test_event_replay_and_conflicting_event_id (test_validator.Scenarios.test_event_replay_and_conflicting_event_id) ... ok
+test_key_duplicate_distinct_event_ids_persisted (test_validator.Scenarios.test_key_duplicate_distinct_event_ids_persisted) ... ok
+test_malformed_event (test_validator.Scenarios.test_malformed_event) ... ok
+test_missing_bad_key_and_version_mismatch (test_validator.Scenarios.test_missing_bad_key_and_version_mismatch) ... ok
+test_mutated_blueprint_profile_fails_closed (test_validator.Scenarios.test_mutated_blueprint_profile_fails_closed) ... ok
+test_normal (test_validator.Scenarios.test_normal) ... ok
+test_revision_and_stale_approval_after_roundtrip (test_validator.Scenarios.test_revision_and_stale_approval_after_roundtrip) ... ok
+test_scope_isolation (test_validator.Scenarios.test_scope_isolation) ... ok
+test_takeover_all_steps_and_explicit_resume (test_validator.Scenarios.test_takeover_all_steps_and_explicit_resume) ... ok
+test_takeover_inflight_receipt_not_dispatch (test_validator.Scenarios.test_takeover_inflight_receipt_not_dispatch) ... ok
+test_two_concurrent_reservation_requests (test_validator.Scenarios.test_two_concurrent_reservation_requests) ... ok
+test_uncertain_hold_and_bounded_retry (test_validator.Scenarios.test_uncertain_hold_and_bounded_retry) ... ok
+test_uncertain_late_receipt_confirms_not_retry (test_validator.Scenarios.test_uncertain_late_receipt_confirms_not_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.075s
+
+OK

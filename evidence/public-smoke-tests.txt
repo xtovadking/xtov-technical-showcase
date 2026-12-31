@@ -1,0 +1,23 @@
+test_event_conflict (__main__.PublicSmokeTests.test_event_conflict) ... ok
+test_exact_event_replay (__main__.PublicSmokeTests.test_exact_event_replay) ... ok
+test_invoice_already_paid (__main__.PublicSmokeTests.test_invoice_already_paid) ... ok
+test_invoice_changed_digest (__main__.PublicSmokeTests.test_invoice_changed_digest) ... ok
+test_invoice_denial (__main__.PublicSmokeTests.test_invoice_denial) ... ok
+test_invoice_release_then_duplicate (__main__.PublicSmokeTests.test_invoice_release_then_duplicate) ... ok
+test_invoice_separation_of_duties (__main__.PublicSmokeTests.test_invoice_separation_of_duties) ... ok
+test_lead_distinct_events_one_company (__main__.PublicSmokeTests.test_lead_distinct_events_one_company) ... ok
+test_lead_eight_concurrent_events (__main__.PublicSmokeTests.test_lead_eight_concurrent_events) ... ok
+test_lead_unverified_identity (__main__.PublicSmokeTests.test_lead_unverified_identity) ... ok
+test_message_ambiguous_outcome (__main__.PublicSmokeTests.test_message_ambiguous_outcome) ... ok
+test_message_changed_payload (__main__.PublicSmokeTests.test_message_changed_payload) ... ok
+test_message_human_takeover (__main__.PublicSmokeTests.test_message_human_takeover) ... ok
+test_message_matching_approval (__main__.PublicSmokeTests.test_message_matching_approval) ... ok
+test_reminder_eligible (__main__.PublicSmokeTests.test_reminder_eligible) ... ok
+test_reminder_paid_after_approval (__main__.PublicSmokeTests.test_reminder_paid_after_approval) ... ok
+test_reminder_stale_read (__main__.PublicSmokeTests.test_reminder_stale_read) ... ok
+test_tenant_isolation (__main__.PublicSmokeTests.test_tenant_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.066s
+
+OK

@@ -1,0 +1,26 @@
+test_approval_denied (test_lead_intake.EntityTests.test_approval_denied) ... ok
+test_approval_version_mismatch (test_lead_intake.EntityTests.test_approval_version_mismatch) ... ok
+test_atomic_rollback_and_retry (test_lead_intake.EntityTests.test_atomic_rollback_and_retry) ... ok
+test_company_conflict (test_lead_intake.EntityTests.test_company_conflict) ... ok
+test_concurrent (test_lead_intake.EntityTests.test_concurrent) ... ok
+test_concurrent_same_event (test_lead_intake.EntityTests.test_concurrent_same_event) ... ok
+test_consent (test_lead_intake.EntityTests.test_consent) ... ok
+test_distinct_companies (test_lead_intake.EntityTests.test_distinct_companies) ... ok
+test_distinct_events_same_company (test_lead_intake.EntityTests.test_distinct_events_same_company) ... ok
+test_event_conflict (test_lead_intake.EntityTests.test_event_conflict) ... ok
+test_malformed_domain (test_lead_intake.EntityTests.test_malformed_domain) ... ok
+test_normal (test_lead_intake.EntityTests.test_normal) ... ok
+test_replay (test_lead_intake.EntityTests.test_replay) ... ok
+test_tenant_scope (test_lead_intake.EntityTests.test_tenant_scope) ... ok
+test_tenant_spoof (test_lead_intake.EntityTests.test_tenant_spoof) ... ok
+test_unverified_identity (test_lead_intake.EntityTests.test_unverified_identity) ... ok
+test_corrected_blueprint (test_lead_intake.StructureTests.test_corrected_blueprint) ... ok
+test_event_and_entity_not_same_key (test_lead_intake.StructureTests.test_event_and_entity_not_same_key) ... ok
+test_legacy_blueprint_structure (test_lead_intake.StructureTests.test_legacy_blueprint_structure) ... ok
+test_missing_concurrency_case (test_lead_intake.StructureTests.test_missing_concurrency_case) ... ok
+test_missing_entity_field (test_lead_intake.StructureTests.test_missing_entity_field) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.122s
+
+OK

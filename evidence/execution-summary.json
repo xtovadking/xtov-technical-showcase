@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "python": "Python 3.12.16",
+    "sqlite": "3.55.0",
+    "external_integrations": "not_run"
+  },
+  "internal_suites": [
+    {
+      "case": "lead-intake",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "log": "lead-intake-tests.txt"
+    },
+    {
+      "case": "whatsapp-crm",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "log": "whatsapp-crm-tests.txt",
+      "trace_results": [
+        {
+          "trace": "01-idempotency",
+          "expected_decisions": 8,
+          "matched": 8
+        },
+        {
+          "trace": "02-human-takeover",
+          "expected_decisions": 9,
+          "matched": 9
+        },
+        {
+          "trace": "03-approval-version",
+          "expected_decisions": 8,
+          "matched": 8
+        },
+        {
+          "trace": "04-uncertain-delivery",
+          "expected_decisions": 11,
+          "matched": 11
+        }
+      ],
+      "trace_expected_total": 36
+    },
+    {
+      "case": "overdue-reminders",
+      "tests": 33,
+      "passed": 33,
+      "failed": 0,
+      "log": "overdue-reminders-tests.txt",
+      "trace_results": [
+        {
+          "trace": "01-normal-and-duplicate",
+          "expected_decisions": 9,
+          "matched": 9
+        },
+        {
+          "trace": "02-paid-after-scheduling",
+          "expected_decisions": 8,
+          "matched": 8
+        },
+        {
+          "trace": "03-paid-on-final-read",
+          "expected_decisions": 5,
+          "matched": 5
+        },
+        {
+          "trace": "04-ambiguous-delivery-and-recovery",
+          "expected_decisions": 11,
+          "matched": 11
+        },
+        {
+          "trace": "05-unavailable-stale-and-reapproval",
+          "expected_decisions": 9,
+          "matched": 9
+        },
+        {
+          "trace": "06-conflicting-source-revision",
+          "expected_decisions": 11,
+          "matched": 11
+        },
+        {
+          "trace": "07-suppress-partial-and-not-overdue",
+          "expected_decisions": 6,
+          "matched": 6
+        },
+        {
+          "trace": "08-payment-after-uncertain-send",
+          "expected_decisions": 9,
+          "matched": 9
+        },
+        {
+          "trace": "09-invalid-actor-and-payload",
+          "expected_decisions": 8,
+          "matched": 8
+        },
+        {
+          "trace": "10-cadence-predecessor-and-duplicate",
+          "expected_decisions": 11,
+          "matched": 11
+        }
+      ],
+      "trace_expected_total": 87
+    },
+    {
+      "case": "invoice-approval",
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "log": "invoice-approval-tests.txt"
+    }
+  ],
+  "public_suite": {
+    "tests": 18,
+    "passed": 18,
+    "log": "public-smoke-tests.txt"
+  },
+  "internal_tests_total": 107
+}
