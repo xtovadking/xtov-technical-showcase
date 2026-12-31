@@ -1,0 +1,20 @@
+metric,value,unit,evidence_label,definition
+monthly_records,400,records/month,illustrative,Eligible follow-up records
+manual_minutes_per_record,6,minutes/record,illustrative,Human baseline
+review_hours,8,hours/month,illustrative,Routine review
+exception_hours,4,hours/month,illustrative,Exceptions and recovery
+maintenance_hours,2,hours/month,illustrative,Maintenance
+labor_value_per_hour,20,USD/hour,illustrative,Released capacity valuation
+setup_engineering_hours,25,hours,illustrative,One-time setup labor
+setup_cash,100,USD,illustrative,One-time integration expenses
+platform_hosting,45,USD/month,illustrative,Incremental non-labor cost
+model_or_message_usage,25,USD/month,illustrative,Incremental non-labor cost
+monitoring,10,USD/month,illustrative,Incremental non-labor cost
+baseline_hours,40,hours/month,modeled,400*6/60
+remaining_hours,14,hours/month,modeled,8+4+2
+hours_saved,26,hours/month,modeled,40-14
+time_reduction,65,percent,modeled,26/40*100
+setup_total,600,USD,modeled,25*20+100
+monthly_nonlabor_total,80,USD/month,modeled,45+25+10
+capacity_value,520,USD/month,modeled,26*20 (not observed cash savings)
+net_capacity_value,440,USD/month,modeled,520-80 (not observed cash savings)
