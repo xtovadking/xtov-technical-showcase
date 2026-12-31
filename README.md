@@ -79,3 +79,7 @@ production integration.
 
 **Review status:** ready for technical feedback; not enrolled in any
 live payment or messaging system and not released as a commercial update.
+
+---
+
+**Stay connected:** [Subscribe to the free XTOV Engineering Newsletter](https://xtov-engineering.kit.com/newsletter) for technical case studies, AI automation insights, engineering resources, and product updates.
