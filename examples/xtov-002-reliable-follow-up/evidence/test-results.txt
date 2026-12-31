@@ -1,0 +1,24 @@
+test_audit_trace (test_workflow.WorkflowTests.test_audit_trace) ... ok
+test_completed_job_persists_across_restart (test_workflow.WorkflowTests.test_completed_job_persists_across_restart) ... ok
+test_concurrent_dispatch_single_effect (test_workflow.WorkflowTests.test_concurrent_dispatch_single_effect) ... ok
+test_concurrent_duplicate_ingest (test_workflow.WorkflowTests.test_concurrent_duplicate_ingest) ... ok
+test_crash_after_claim_requires_quiescence (test_workflow.WorkflowTests.test_crash_after_claim_requires_quiescence) ... ok
+test_crash_after_effect_reconciles (test_workflow.WorkflowTests.test_crash_after_effect_reconciles) ... ok
+test_definite_failure_allows_retry (test_workflow.WorkflowTests.test_definite_failure_allows_retry) ... ok
+test_event_payload_conflict (test_workflow.WorkflowTests.test_event_payload_conflict) ... ok
+test_human_pause_and_explicit_resume (test_workflow.WorkflowTests.test_human_pause_and_explicit_resume) ... ok
+test_human_resume_does_not_clear_uncertainty (test_workflow.WorkflowTests.test_human_resume_does_not_clear_uncertainty) ... ok
+test_inflight_pause_cannot_recall_effect (test_workflow.WorkflowTests.test_inflight_pause_cannot_recall_effect) ... ok
+test_mock_provider_immutable_idempotency (test_workflow.WorkflowTests.test_mock_provider_immutable_idempotency) ... ok
+test_normal_delivery (test_workflow.WorkflowTests.test_normal_delivery) ... ok
+test_operation_payload_conflict (test_workflow.WorkflowTests.test_operation_payload_conflict) ... ok
+test_pause_survives_restart (test_workflow.WorkflowTests.test_pause_survives_restart) ... ok
+test_same_event_is_noop (test_workflow.WorkflowTests.test_same_event_is_noop) ... ok
+test_semantic_duplicate_is_noop (test_workflow.WorkflowTests.test_semantic_duplicate_is_noop) ... ok
+test_timeout_after_effect_reconciles_once (test_workflow.WorkflowTests.test_timeout_after_effect_reconciles_once) ... ok
+test_timeout_before_effect_stays_uncertain (test_workflow.WorkflowTests.test_timeout_before_effect_stays_uncertain) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.101s
+
+OK
