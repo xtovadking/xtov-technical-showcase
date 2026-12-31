@@ -2,6 +2,8 @@
 
 **Build Better AI Systems.**
 
+[![Public acceptance CI](https://github.com/xtovadking/xtov-technical-showcase/actions/workflows/public-acceptance.yml/badge.svg?branch=main)](https://github.com/xtovadking/xtov-technical-showcase/actions/workflows/public-acceptance.yml)
+
 Practical AI and automation engineering, grounded in explicit requirements,
 failure-aware design, and reproducible acceptance evidence. This public
 portfolio documents how workflows behave when events repeat, approvals
@@ -40,8 +42,12 @@ python examples/acceptance_smoke.py
 No dependency installation, API keys, network connection, CRM, messaging
 system, or financial account is required.
 
-See [validation evidence](evidence/README.md) for the latest recorded local
-runs and the distinction between internal evidence and public reproduction.
+The public acceptance workflow runs these checks on Python 3.10, 3.12, and
+3.14 on pushes and pull requests targeting `main`, and on manual dispatch.
+See the [actual CI runs](https://github.com/xtovadking/xtov-technical-showcase/actions/workflows/public-acceptance.yml)
+and [validation evidence](evidence/README.md) for the distinction between
+public reproduction and the recorded internal runs. CI does not execute the
+private suites or live integrations.
 
 ## Engineering principles
 
@@ -71,9 +77,9 @@ implementations are not distributed here.
 
 Technical review is welcome: particularly identity provenance, authorization
 boundaries, consistency of source data, and ambiguous external outcomes.
-Use [GitHub Issues](https://github.com/xtovadking/xtov-technical-showcase/issues)
-for reproducible feedback without posting private data, credentials, customer
-records, or payment details.
+Use the [technical feedback form](https://github.com/xtovadking/xtov-technical-showcase/issues/new/choose)
+and [review guide](CONTRIBUTING.md) for reproducible feedback without posting
+private data, credentials, customer records, or payment details.
 
 Subscribe to the [XTOV Engineering Newsletter](https://xtov-engineering.kit.com)
 for engineering case studies, practical AI workflows, resources, and product updates.
