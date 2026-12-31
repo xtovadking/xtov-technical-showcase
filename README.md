@@ -49,6 +49,25 @@ and [validation evidence](evidence/README.md) for the distinction between
 public reproduction and the recorded internal runs. CI does not execute the
 private suites or live integrations.
 
+## Newsletter case study lab — XTOV #002
+
+[Engineering Reliable AI Automation: Measuring Cost, Time Savings, and Business Impact](examples/xtov-002-reliable-follow-up/README.md)
+is a separate reproducible educational companion. Its **19 local acceptance tests**
+exercise duplicate events, concurrent claims, human pauses, restart recovery,
+and ambiguous outcomes. A synthetic 400-job exercise records 390 confirmed
+mock effects, five unresolved uncertain jobs and five paused jobs. The cost
+and time-savings model contains illustrative assumptions, not customer results.
+
+```bash
+python -m unittest discover -s examples/xtov-002-reliable-follow-up -v
+python examples/xtov-002-reliable-follow-up/scenario.py
+```
+
+The public CI runs both the original 18-test guard lab and the newsletter
+companion tests and workload exercise on the configured Python versions.
+These are separate from the 107 internal prototype tests. No actual LLM,
+customer system or messaging provider is contacted.
+
 ## Engineering principles
 
 - Separate delivery-event identity from business-entity or effect identity.

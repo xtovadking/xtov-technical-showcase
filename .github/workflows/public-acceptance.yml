@@ -36,3 +36,7 @@ jobs:
         run: python -c "import sys, sqlite3; print(sys.version); print('SQLite', sqlite3.sqlite_version)"
       - name: Run public acceptance lab
         run: python examples/acceptance_smoke.py
+      - name: Run XTOV #002 follow-up tests
+        run: python -m unittest discover -s examples/xtov-002-reliable-follow-up -v
+      - name: Reproduce XTOV #002 synthetic workload and modeled economics
+        run: python examples/xtov-002-reliable-follow-up/scenario.py

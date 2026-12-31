@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux"
+  },
+  "lab_measured": {
+    "jobs": 400,
+    "events": 800,
+    "sent": 390,
+    "attempts": 405,
+    "event_deliveries": 1200,
+    "mock_effects": 390,
+    "uncertain": 5,
+    "paused_queued": 5,
+    "duplicate_persisted_mock_effects": 0
+  },
+  "modeled_business_metrics": {
+    "evidence_label": "estimated/illustrative; not production measurements",
+    "currency": "USD",
+    "monthly_records": 400,
+    "manual_minutes_per_record": 6,
+    "review_hours": 8,
+    "exception_hours": 4,
+    "maintenance_hours": 2,
+    "labor_rate_per_hour": 20,
+    "setup_engineering_hours": 25,
+    "setup_cash_cost": 100,
+    "monthly_nonlabor_costs": {
+      "platform_hosting": 45,
+      "model_or_message_usage": 25,
+      "monitoring": 10
+    },
+    "setup_total": 600,
+    "monthly_nonlabor_total": 80,
+    "baseline_hours": 40.0,
+    "remaining_hours": 14,
+    "hours_saved": 26.0,
+    "time_reduction_pct": 65.0,
+    "monthly_released_capacity_value": 520.0,
+    "monthly_modeled_net_value": 440.0,
+    "modeled_payback_months": 1.3636363636363635
+  }
+}
