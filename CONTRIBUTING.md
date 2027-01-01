@@ -35,7 +35,7 @@ executes the original 18 small guard-lab tests plus the separate 19-test
 [XTOV #002 newsletter companion](examples/xtov-002-reliable-follow-up/README.md)
 and its synthetic workload exercise on the configured Python versions.
 A green CI run confirms those checks at that revision only.
-The 107 internal prototype results in [evidence](evidence/README.md) are
+The 122 internal prototype results in [evidence](evidence/README.md) are
 separate recorded local executions, not rerun by this workflow. Neither set
 establishes live integration behavior or external exactly-once guarantees.
 
