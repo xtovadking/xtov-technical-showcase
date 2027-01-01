@@ -2,7 +2,7 @@
 
 [Back to showcase](../README.md)
 
-The internal reference suites were rerun locally on December 31, 2026 with
+The internal reference suites were rerun locally on December 31, 2026, with the overdue-reminder refinement rerun on January 1, 2027, using
 Python 3.12.16 and the standard-library SQLite module. Only synthetic fixtures
 were used. The recorded logs are included as evidence of execution, not as a
 claim that the underlying private implementations are available in this repo.
@@ -11,13 +11,13 @@ claim that the underlying private implementations are available in this repo.
 |---|---|---:|---|---|
 | Lead intake | 0.1.1 | 21/21 | Concurrent tests included in suite | [Log](lead-intake-tests.txt) |
 | WhatsApp / CRM | 0.2.0-dev.1 | 17/17 | 4 traces, 36/36 decisions | [Log](whatsapp-crm-tests.txt) |
-| Overdue reminders | 0.2.0-dev.2 | 33/33 | 10 traces, 87/87 decisions | [Log](overdue-reminders-tests.txt) |
+| Overdue reminders | 0.2.0-dev.3 | 48/48 | 12 traces, 106/106 decisions | [Log](overdue-reminders-dev.3-tests.txt) |
 | Invoice approval | 0.1.0-dev.1 | 36/36 | Concurrent and rollback tests included | [Log](invoice-approval-tests.txt) |
 
-**Total: 107/107 internal tests passed.** Trace counts are complementary
+**Total: 122/122 internal tests passed.** Trace counts are complementary
 observations, not extra unit tests. Internal code and full test fixtures
 remain private; the logs report measured local results. The results are
-not independent third-party certification.
+not independent third-party certification. The previous overdue-reminder suite (v0.2.0-dev.2) passed 33/33 tests and 87/87 trace decisions; its [historical log](overdue-reminders-tests.txt) is preserved and not included in the current total.
 
 ## Publicly reproducible checks
 
@@ -30,6 +30,8 @@ python examples/acceptance_smoke.py
 ```
 
 **18/18 public lab tests passed** locally. [Recorded execution log](public-smoke-tests.txt).
+
+The separate [XTOV #002 newsletter companion](../examples/xtov-002-reliable-follow-up/README.md) has its own 19-test acceptance suite and synthetic workload, also covered by public CI. It is not included in the private-suite total.
 
 The [machine-readable execution summary](execution-summary.json) records counts,
 trace results and runtime information. No live authentication, CRM, billing,

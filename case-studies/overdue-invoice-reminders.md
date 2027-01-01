@@ -1,6 +1,6 @@
 # XTOV: payment-aware overdue invoice reminders
 
-**Technical review brief | v0.2.0-dev.2 (public brief; private prototype)**
+**Technical review brief | v0.2.0-dev.3 (public brief; private prototype)**
 
 **Xto Vadking • XTOV Engineering**
 
@@ -8,77 +8,91 @@
 
 Inspired by Ryan Allis's freelancer invoice-reminder scenario: an invoice
 is scheduled for follow-up, but the client pays before the reminder is sent.
-A workflow that relies only on its scheduled job or last payment webhook
-may still chase a client who already paid.
+A workflow relying only on its scheduled job or last payment webhook may
+still chase a client who already paid. Partial payments also deserve a
+different tone from an unaddressed balance; disputes require human judgment.
 
-The proposed design makes the latest authoritative invoice record a mandatory
-dispatch precondition. No existing approval or queued reminder can override it.
+The design makes the latest authoritative invoice record a mandatory
+dispatch precondition. No approval or queued reminder can override it.
 
-## The blueprint
+## The refined blueprint
 
-1. Obtain an authoritative invoice snapshot: status, outstanding balance,
-   due date, revision and observation time.
-2. Prepare a reminder only for an eligible overdue, unpaid invoice; record the
-   occurrence and bind human approval to the exact message and invoice revision.
-3. Immediately before locally authorizing the send, reconcile a fresh source
-   snapshot. Block paid or void invoices. Hold partial, disputed, unknown,
-   missing, stale or inconsistent status rather than guessing.
-4. Persist the send reservation and idempotency record atomically. Duplicate
-   jobs or concurrent deliveries cannot create a second reservation for an
-   already reserved, uncertain or confirmed reminder occurrence.
-5. Reconcile the outcome. If delivery is uncertain, do not blindly retry.
-   Definitive proof of non-delivery, new approval and a new payment-status
-   check are required before a bounded retry.
+1. Obtain an authoritative invoice snapshot: payment status, cumulative
+   verified payment, remaining balance, due date, revision and observation time.
+2. Use a due-relative cadence: three days before due, due day, +7, +14 and +30
+   days. Each slot is a 24-hour interval from its due-relative instant. Missed
+   slots are skipped rather than replayed. Open invoices enter human review
+   after the final window when next processed.
+3. For verified partial payments, acknowledge the amount paid and request
+   only the balance in a friendly tone. Do not repeat a completed or
+   unresolved occurrence or reset the calendar. Require a new exact approval
+   when the invoice revision or message changes.
+4. Persist human handover when a dispute or due-date revision is observed.
+   Hold automation rather than automatically reopening it. Unknown, missing,
+   stale or inconsistent billing state also blocks dispatch.
+5. Immediately before locally authorizing every send, reconcile a full fresh
+   source snapshot. Paid or void invoices are suppressed. Verify exact
+   approval, the active cadence window, prior unresolved effects and retry budget.
+6. Persist the send reservation and idempotency record atomically. Duplicate
+   jobs or concurrent events cannot create a second active or successful
+   reservation for the same logical occurrence. If delivery is uncertain,
+   require definitive non-delivery evidence, fresh approval and another
+   payment-status check before a bounded retry.
 
-**Core semantic invariant:** a new simulated send reservation is permitted
-only when the current source is authoritatively unpaid and overdue, the
-exact approved message and its invoice revision remain valid, the cadence
-is eligible, and no matching unresolved or successful delivery exists.
+**Core invariant:** a new simulated send requires eligible, authoritatively
+verified unpaid or partial USD status with positive balance, an active
+cadence slot, current exact approval, no human handover, and no conflicting
+unresolved or successful effect.
 
 ## Reproducible acceptance evidence
 
-The offline reference validator was executed with Python and SQLite. All
-33 automated tests passed, and all 87 independently authored event decisions
-in 10 synthetic acceptance traces matched expected outcomes. The 33-test
-suite includes trace replay, database persistence and concurrency tests;
-these counts are complementary rather than additive.
+The offline reference validator was executed with Python 3.12.16 and
+SQLite 3.55.0. On January 1, 2027, all **48 automated tests passed** and all
+**106 independently authored event decisions** matched in 12 synthetic traces.
+The suite includes trace replay, persistence and concurrency tests; counts
+are complementary, not additive. The earlier 33-test version remains
+documented historically in the evidence index.
 
 | Scenario | Actual validated behavior |
 |---|---|
-| Client pays after reminder is scheduled | New dispatch blocked |
-| Payment is only discovered on the final read | New dispatch blocked |
-| Duplicate scheduler or webhook delivery | No second reservation |
-| Concurrent distinct dispatch jobs | Exactly one local reservation in the test |
+| Client pays after scheduling or only on final read | New dispatch blocked |
+| Partial payment or subsequent balance change | Friendly acknowledgment, only remaining amount; fresh approval |
+| Repeat occurrence after partial payment | No second reservation |
+| Dispute detected at final read | Persistent human handover; no automated resume |
+| Due-relative windows and missed slots | Exact boundary checks; no catch-up |
+| Open invoice after final window or changed due date | Human handover required |
+| Duplicate or concurrent dispatch | At most one active or confirmed local reservation per occurrence |
 | Missing, stale or conflicting billing state | Block; reconcile and review |
-| Partial payment or dispute | Block automatic reminder |
-| Message differs from approved version | Block |
-| Uncertain delivery outcome | No blind retry |
-| Payment after uncertain delivery | No new send, even after proven non-effect |
-| Proven non-effect while still eligible | Bounded retry only after fresh review |
+| Altered approved message | Block |
+| Unknown prior delivery | No blind retry or later-stage dispatch |
+| Proven non-effect while still eligible | Bounded retry after new approval and final read |
 
-## Boundary and review questions
+Example synthetic message for a USD 125 invoice with USD 75 paid:
 
-This is a synthetic, platform-neutral blueprint and executable reference
-validator, not a live invoice integration. The final source snapshot is
-supplied by a fixture; a production implementation must authenticate it and
-address any consistency delay or payment occurring between final verification
-and actual external sending. The tests demonstrate local transactional
-authorization and fail-closed behavior, not an absolute no-post-payment
-delivery guarantee or exactly-once external transport.
+> Thank you for your payment of USD 75.00 on invoice INV-001. A friendly
+> reminder: only USD 50.00 remains outstanding. Please let us know if you
+> need help.
 
-I would especially value feedback on two operational decisions:
+## Boundaries
 
-- Should partial payments trigger a revised-balance reminder after fresh
-  review, or remain on hold by default?
-- Should reminder cadence be based on the invoice due date, the last
-  confirmed delivery, or a combination of both?
+This is a synthetic, platform-neutral blueprint and private executable
+reference validator, not a live invoice integration. It supports USD cents
+in the fixture; unsupported currencies, inconsistent totals and refunds
+require reconciliation. The fixture supplies the authoritative snapshot;
+there is no live billing query or human notification. The handover state
+is persisted locally; a production operator queue and manual resolution
+workflow are still required.
 
-The current prototype has a conservative partial-payment hold and an
-illustrative due-relative cadence. Both are open to refinement before
-production integration.
+Production also needs scheduling and quiet-hours rules, authenticated
+adapters, durable transport and reconciliation, and a policy for
+consistency delays between final verification and actual external sending.
+The tests demonstrate local transactional authorization and fail-closed
+behavior, not an absolute no-post-payment delivery guarantee or exactly-once
+external transport.
 
-**Review status:** ready for technical feedback; not enrolled in any
-live payment or messaging system and not released as a commercial update.
+**Review status:** refined and locally validated; technical feedback welcome.
+No commercial package update or live payment or messaging integration was
+released.
 
 ---
 
