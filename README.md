@@ -10,7 +10,7 @@ portfolio documents how workflows behave when events repeat, approvals
 change, human operators intervene, or external state becomes uncertain.
 
 [XTOV Automation Workflow Architect](https://www.agensi.io/skills/xtov-automation-workflow-architect) ·
-[Free engineering newsletter](https://xtov-engineering.kit.com) ·
+[Free engineering newsletter](https://xtov-engineering.kit.com/newsletter) ·
 [GitHub profile](https://github.com/xtovadking)
 
 ## Technical case studies
@@ -48,6 +48,12 @@ See the [actual CI runs](https://github.com/xtovadking/xtov-technical-showcase/a
 and [validation evidence](evidence/README.md) for the distinction between
 public reproduction and the recorded internal runs. CI does not execute the
 private suites or live integrations.
+
+## Newsletter engineering resource — XTOV #001
+
+[Building Reliable AI Automation Workflows: Beyond the Happy Path](https://xtov-engineering.kit.com/posts/xtov-001-building-reliable-ai-automation-workflows-beyond-the-happy-path)
+
+Explore practical engineering principles for idempotency, human intervention, version-bound approvals, uncertain execution outcomes, and reproducible acceptance testing.
 
 ## Newsletter case study lab — XTOV #002
 
@@ -102,7 +108,7 @@ Use the [technical feedback form](https://github.com/xtovadking/xtov-technical-s
 and [review guide](CONTRIBUTING.md) for reproducible feedback without posting
 private data, credentials, customer records, or payment details.
 
-Subscribe to the [XTOV Engineering Newsletter](https://xtov-engineering.kit.com)
+Subscribe to the [XTOV Engineering Newsletter](https://xtov-engineering.kit.com/newsletter)
 for engineering case studies, practical AI workflows, resources, and product updates.
 
 — **Xto Vadking, XTOV Engineering**
