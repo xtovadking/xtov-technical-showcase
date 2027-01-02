@@ -19,10 +19,10 @@ change, human operators intervene, or external state becomes uncertain.
 |---|---|---:|
 | [01 · Lead intake and company deduplication](case-studies/lead-intake-deduplication.md) | Verified entity identity, event replay, atomic uniqueness | 21/21 |
 | [02 · WhatsApp/CRM workflow reliability](case-studies/whatsapp-crm-reliability.md) | Idempotency, human takeover, version-bound approval, uncertain delivery | 17/17 |
-| [03 · Payment-aware overdue invoice reminders](case-studies/overdue-invoice-reminders.md) | Fresh billing state, partial-payment acknowledgment, due-relative cadence, human handover | 48/48 |
+| [03 · Payment-aware overdue invoice reminders](case-studies/overdue-invoice-reminders.md) | Fresh billing state, partial payments, cadence, customer exclusions, supervised pilot baseline | 76/76 |
 | [04 · Invoice approval and duplicate payment prevention](case-studies/invoice-approval.md) | Supplier invoice identity, exact approval, separation of duties, unique local reservations | 36/36 |
 
-**122 internal prototype tests passed** across the four separate suites.
+**150 internal prototype tests passed** across the four separate suites.
 The WhatsApp/CRM and reminder suites also exercise authored event traces;
 trace counts are not additional independent tests.
 
@@ -67,7 +67,7 @@ python examples/xtov-002-reliable-follow-up/scenario.py
 
 The public CI runs both the original 18-test guard lab and the newsletter
 companion tests and workload exercise on the configured Python versions.
-These are separate from the 122 internal prototype tests. No actual LLM,
+These are separate from the 150 internal prototype tests. No actual LLM,
 customer system or messaging provider is contacted.
 
 ## Engineering principles

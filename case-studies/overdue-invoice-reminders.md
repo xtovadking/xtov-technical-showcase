@@ -1,6 +1,6 @@
 # XTOV: payment-aware overdue invoice reminders
 
-**Technical review brief | v0.2.0-dev.3 (public brief; private prototype)**
+**Technical review brief | v0.3.0-dev.1 (public brief; private prototype)**
 
 **Xto Vadking • XTOV Engineering**
 
@@ -44,14 +44,32 @@ verified unpaid or partial USD status with positive balance, an active
 cadence slot, current exact approval, no human handover, and no conflicting
 unresolved or successful effect.
 
-## Reproducible acceptance evidence
+## Supervised small-business pilot refinement
+
+Community feedback from Aleksandr Krykun in the [AI Lounge pilot discussion](https://ai.lounge.ai/p/looking-for-one-small-business-free-supervised-invoice-jan-1-2027#c-b753424b-3332-4f88-9268-b1ed8a7b2ef4) informed the following extensions: initial days overdue, the business's baseline weekly follow-up effort, explicit customer-level do-not-remind exclusions, and caution when interpreting payment outcomes. Thanks to Aleksandr and Ryan Allis for helping shape the requirements.
+
+The private pilot profile adds three controls to the existing invoice safeguards:
+
+- **Baseline:** one immutable, business-approved cohort of one to ten eligible overdue invoices, with business-local calendar age, verified outstanding balance, prior follow-up, and a seven-day workload baseline. Required baseline or cohort evidence missing means no simulated reminder authorization.
+- **Exclusion policy:** an explicit business-owned customer policy applies across all of that customer's invoices within its tenant. Recheck at review and at the final dispatch gate alongside payment verification. Excluded, unknown, stale or conflicting policy blocks dispatch. Changes invalidate pending approvals; a newer explicit owner release requires fresh approval and never replays expired slots. Local simulated reservations committed before an exclusion change are held for reconciliation rather than assumed recallable.
+- **Evidence:** record effort by category with measured and estimated inputs kept separate. Capture reviewer time, exception effort and optional tone feedback. Report payment status descriptively; a small uncontrolled pilot cannot establish that automation caused faster payment or financial savings.
+
+**Pilot invariant:** all inherited eligibility, exact approval, billing freshness and duplicate/recovery controls still apply. A new local reservation also requires a recorded cohort baseline and current authoritative customer policy permitting the reminder.
+
+## Recorded local acceptance evidence
 
 The offline reference validator was executed with Python 3.12.16 and
-SQLite 3.55.0. On January 1, 2027, all **48 automated tests passed** and all
-**106 independently authored event decisions** matched in 12 synthetic traces.
-The suite includes trace replay, persistence and concurrency tests; counts
-are complementary, not additive. The earlier 33-test version remains
-documented historically in the evidence index.
+SQLite 3.55.0 on January 2, 2027. All **76 automated tests passed**
+(48 inherited regression tests and 28 added pilot-profile tests). Both
+blueprint structural checks passed. Across 20 authored synthetic traces,
+all **184 expected event decisions matched** (106 legacy and 78 pilot).
+The packaged private prototype was extracted into a fresh directory and
+the checks rerun successfully. The suite includes trace replay, persistence
+and concurrency checks; counts are complementary, not additive.
+See the [actual test log](../evidence/overdue-reminders-v0.3.0-dev.1-tests.txt)
+and [evidence index](../evidence/README.md). The earlier 33- and 48-test
+versions are preserved historically. The complete private implementation
+and trace fixtures are not published here.
 
 | Scenario | Actual validated behavior |
 |---|---|
@@ -66,6 +84,14 @@ documented historically in the evidence index.
 | Altered approved message | Block |
 | Unknown prior delivery | No blind retry or later-stage dispatch |
 | Proven non-effect while still eligible | Bounded retry after new approval and final read |
+| Missing baseline or out-of-cohort invoice | Pilot authorization blocked |
+| Customer excluded across several invoices | Reminders suppressed under the shared customer policy |
+| Exclusion added after approval | Approval invalidated; new dispatch blocked |
+| Missing, stale, unknown or conflicting exclusion read | Hold for verification or reconciliation |
+| Exclusion released explicitly | Fresh review and approval; no catch-up sends |
+| Exclusion during local reservation or retry | No new reservation after recorded exclusion; earlier reserved effect may be uncertain |
+| Initial age and weekly effort | Immutable baseline; measured and estimated effort remain distinct |
+| Payment observed during pilot | Paid invoice suppressed; no causal payment attribution |
 
 Example synthetic message for a USD 125 invoice with USD 75 paid:
 
@@ -91,8 +117,15 @@ behavior, not an absolute no-post-payment delivery guarantee or exactly-once
 external transport.
 
 **Review status:** refined and locally validated; technical feedback welcome.
-No commercial package update or live payment or messaging integration was
-released.
+Recruitment is open for one willing business for a free, supervised evaluation
+of up to ten eligible overdue invoices. No participant has been evaluated
+and no live operation is authorized by this validation. Before any real
+dispatch, confirm the business's authorization and privacy terms, supported
+currency, cadence, baseline, exclusion list and exact human approvals;
+exercise the agreed scope in shadow mode first. The prototype does not
+authenticate business roles, send reminders, notify operators or measure
+real collection outcomes. No commercial package update or live payment
+or messaging integration was released.
 
 ---
 
